@@ -24,4 +24,6 @@ jobs:
         run: rustup show
       - uses: Swatinem/rust-cache@v2
       - name: Run the selected tests
-        run: cargo test -p nu-cli --lib failed_let_keeps_previous_binding
+        run: |
+          cargo test -p nu-cli
+          cargo test --test tests
