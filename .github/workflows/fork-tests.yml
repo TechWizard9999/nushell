@@ -1,0 +1,30 @@
+# Throwaway workflow for running selected tests in this fork on GitHub-hosted runners.
+# Not part of any upstream PR.
+name: Fork tests
+
+on:
+  push:
+    branches: ['fork-ci/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned toolchain
+        run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - name: Run the selected tests
+        run: |
+          cargo test -p nu-parser
+          cargo test -p nu-command --test tests
+          cargo test --test tests
